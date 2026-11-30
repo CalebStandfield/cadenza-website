@@ -29,7 +29,7 @@ export function TeamMember({ member, flip }: { member: Member; flip: boolean }) 
     <article id={memberAnchorId(member)} className={flip ? "member flip" : "member"}>
       <div className="member-photo">
         {member.headshot ? (
-          <img src={member.headshot} alt={member.name} />
+          <img src={member.headshot} alt={member.name} width={140} height={140} loading="lazy" decoding="async" />
         ) : (
           <span className="member-initials" style={{ background: member.color }}>
             {initials(member.name)}

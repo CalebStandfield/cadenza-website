@@ -64,7 +64,7 @@ export function usePhonePose(target: RefObject<HTMLElement | null>, stops: reado
       for (const key of KEYS) {
         const gap = goal[key] - current[key];
         current[key] += gap * SMOOTHING;
-        if (Math.abs(gap) > 0.01) moving = true;
+        if (Math.abs(gap) > 0.05) moving = true;
       }
       write();
       frame = moving ? requestAnimationFrame(tick) : 0;

@@ -35,7 +35,7 @@ export function PhoneFrame({ screen }: { screen: ScreenKey }) {
   const def = SCREENS[screen];
 
   return (
-    <div className="phone-stage">
+    <div className="phone-stage" aria-hidden="true">
       <div className="phone-float">
         <div className="phone-3d">
           {Array.from({ length: EDGE_LAYERS }, (_, i) => (
@@ -62,14 +62,14 @@ export function PhoneFrame({ screen }: { screen: ScreenKey }) {
                 {def.render()}
               </div>
               {def.tab ? (
-                <nav className="phone-tabs">
+                <div className="phone-tabs">
                   {TABS.map((tab) => (
                     <span key={tab.name} className={tab.name === def.tab ? "phone-tab active" : "phone-tab"}>
                       <Icon name={tab.icon} size={18} />
                       {tab.label}
                     </span>
                   ))}
-                </nav>
+                </div>
               ) : null}
             </div>
             <span className="phone-glare" />

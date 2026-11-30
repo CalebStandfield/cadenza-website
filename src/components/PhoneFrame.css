@@ -379,7 +379,6 @@
   border-radius: 999px;
   background: color-mix(in srgb, var(--card) 85%, transparent);
   border: 1px solid var(--border);
-  backdrop-filter: blur(12px);
 }
 
 .phone-tab {

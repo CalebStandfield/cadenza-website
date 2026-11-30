@@ -1,8 +1,8 @@
 import { Icon } from "../components/Icon";
 import { Section } from "../components/Section";
-import { DOWNLOADS } from "../content/downloads";
+import { COMING_SOON, DOWNLOADS } from "../content/downloads";
 import type { SectionDef } from "../content/sections";
-import { safeHref } from "../lib/safe-url";
+import { isExternal, safeHref } from "../lib/safe-url";
 
 export function Download({ section }: { section: SectionDef }) {
   return (
@@ -14,29 +14,39 @@ export function Download({ section }: { section: SectionDef }) {
         through Apple Music.
       </p>
       <div className="downloads">
-        {DOWNLOADS.map((download) => (
-          <div key={download.platform} className="glass download">
-            <div className="download-head">
-              <span className="download-icon">
-                <Icon name={download.icon} size={26} />
-              </span>
-              <div>
-                <h3>{download.platform}</h3>
-                <span className="muted">{download.channel}</span>
+        {DOWNLOADS.map((download) => {
+          const href = safeHref(download.href);
+          const live = isExternal(href);
+          return (
+            <div key={download.platform} className="glass download">
+              <div className="download-head">
+                <span className="download-icon">
+                  <Icon name={download.icon} size={26} />
+                </span>
+                <div>
+                  <h3>{download.platform}</h3>
+                  <span className="muted">{download.channel}</span>
+                </div>
+                {live ? null : <span className="badge">{COMING_SOON}</span>}
               </div>
-              <span className="badge">Coming soon</span>
+              <ol className="download-steps">
+                {download.steps.map((step) => (
+                  <li key={step}>{step}</li>
+                ))}
+              </ol>
+              {live ? (
+                <a className="button brand" href={href} target="_blank" rel="noopener noreferrer">
+                  <Icon name="download" size={18} /> {download.action}
+                </a>
+              ) : (
+                <span className="button brand" aria-disabled="true">
+                  <Icon name="download" size={18} /> {download.action}
+                </span>
+              )}
+              <span className="muted download-note">{download.note}</span>
             </div>
-            <ol className="download-steps">
-              {download.steps.map((step) => (
-                <li key={step}>{step}</li>
-              ))}
-            </ol>
-            <a className="button brand" href={safeHref(download.href)} aria-disabled="true">
-              <Icon name="download" size={18} /> {download.action}
-            </a>
-            <span className="muted download-note">{download.note}</span>
-          </div>
-        ))}
+          );
+        })}
       </div>
     </Section>
   );

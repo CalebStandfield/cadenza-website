@@ -12,7 +12,7 @@
   border: none;
   border-bottom: 1px solid color-mix(in srgb, var(--foreground) 10%, transparent);
   box-shadow: 0 10px 30px -20px rgb(0 0 0 / 0.6);
-  --glass-blur: 28px;
+  --glass-blur: 16px;
 }
 
 .nav.glass::before,
@@ -151,6 +151,17 @@
   }
 }
 
+/* four links barely fit, and About already goes to the top */
+@media (max-width: 380px) {
+  .nav-logo {
+    display: none;
+  }
+
+  .nav {
+    justify-content: center;
+  }
+}
+
 .lead {
   font-size: 1.2rem;
   color: var(--muted-foreground);
@@ -174,13 +185,20 @@
   margin-top: 2rem;
 }
 
-/* padding, not margin, so the parts touch and no gap between them falls back to the section screen */
+/*
+ * padding, not margin, so the parts touch and no gap between them falls back to
+ * the section screen. flow-root keeps the last paragraph's margin inside too.
+ */
 .about-part {
+  display: flow-root;
   padding-top: 2rem;
 }
 
-.about-part > h3:first-child {
+/* h2 for the outline under the page h1, sized like the other subheads */
+.about-part > h2 {
   margin-top: 0;
+  font-size: 1.15rem;
+  font-weight: 650;
 }
 
 .stack {
@@ -382,6 +400,11 @@
   border-top: 1px dashed var(--border);
 }
 
+/* tall enough that the last step reaches the middle of the screen and takes the phone */
+.step:last-child {
+  min-height: 70vh;
+}
+
 .step h3 {
   margin: 0.35rem 0 0.5rem;
 }
@@ -402,7 +425,8 @@
 }
 
 @media (max-width: 900px) {
-  .step {
+  .step,
+  .step:last-child {
     min-height: 0;
   }
 

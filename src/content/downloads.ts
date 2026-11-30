@@ -31,3 +31,6 @@ export const DOWNLOADS: Download[] = [
     steps: ["Download the apk on your phone.", "Allow installs from your browser when asked.", "Open the file and tap Install."],
   },
 ];
+
+/** Shown on a platform card until its href is a real link. */
+export const COMING_SOON = "Coming soon";

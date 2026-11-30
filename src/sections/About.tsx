@@ -73,7 +73,7 @@ export function About({ section }: { section: SectionDef }) {
 
       {ABOUT_PARTS.map((part) => (
         <div key={part.id} id={part.id} className="about-part">
-          <h3>{part.title}</h3>
+          <h2>{part.title}</h2>
           {PART_BODIES[part.id]}
         </div>
       ))}

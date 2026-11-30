@@ -29,7 +29,7 @@ export const SECTIONS: readonly SectionDef[] = [
   {
     id: "tutorial",
     label: "Tutorial",
-    screen: "query",
+    screen: "connect",
     pose: { rx: 5, ry: -24, rz: 1 },
   },
 ];

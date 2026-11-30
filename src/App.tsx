@@ -4,7 +4,7 @@ import { PhoneFrame } from "./components/PhoneFrame";
 import { NebulaBackdrop } from "./components/nebula/NebulaBackdrop";
 import { useActiveAnchor } from "./components/useActiveAnchor";
 import { usePhonePose } from "./components/usePhonePose";
-import { useSyncHash } from "./components/useSyncHash";
+import { useInitialHash, useSyncHash } from "./components/useSyncHash";
 import { ANCHORS } from "./content/anchors";
 import { SECTIONS, type SectionDef } from "./content/sections";
 import { About } from "./sections/About";
@@ -25,6 +25,7 @@ const SECTION_BODIES: Record<string, ComponentType<{ section: SectionDef }>> = {
 const ANCHOR_IDS = ANCHORS.map((anchor) => anchor.id);
 
 export default function App() {
+  useInitialHash();
   const activeId = useActiveAnchor(ANCHOR_IDS);
   const stickyPhone = useRef<HTMLDivElement>(null);
   usePhonePose(stickyPhone, SECTIONS);

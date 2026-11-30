@@ -14,6 +14,12 @@ html {
   scroll-padding-top: 72px;
 }
 
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+}
+
 body {
   margin: 0;
   background: var(--background);
@@ -112,4 +118,10 @@ img {
   background: var(--brand);
   border-color: transparent;
   color: var(--brand-foreground);
+}
+
+/* not a link yet: dimmed so it does not read as live */
+.button[aria-disabled="true"] {
+  opacity: 0.55;
+  cursor: not-allowed;
 }
