@@ -326,16 +326,8 @@
 }
 
 .member-body h3 {
-  margin: 0;
+  margin: 0 0 0.8rem;
   font-size: 1.35rem;
-}
-
-.member-role {
-  display: block;
-  color: var(--brand);
-  font-weight: 600;
-  font-size: 0.9rem;
-  margin-bottom: 0.8rem;
 }
 
 .member-body p {

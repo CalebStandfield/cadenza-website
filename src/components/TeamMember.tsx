@@ -38,7 +38,6 @@ export function TeamMember({ member, flip }: { member: Member; flip: boolean }) 
       </div>
       <div className="member-body">
         <h3>{member.name}</h3>
-        <span className="member-role">{member.role}</span>
         {member.bio.map((paragraph) => (
           <p key={paragraph.slice(0, 24)}>{paragraph}</p>
         ))}

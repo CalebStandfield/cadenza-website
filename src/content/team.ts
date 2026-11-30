@@ -6,7 +6,6 @@ export type TeamLinks = {
 
 export type TeamMember = {
   name: string;
-  role: string;
   /** Path under public/, or null to show initials. */
   headshot: string | null;
   /** Avatar color behind the initials. */
@@ -30,7 +29,6 @@ function stubBio(first: string): string[] {
 export const TEAM: TeamMember[] = [
   {
     name: "Caleb Standfield",
-    role: "Backend, LLM tagging, analytics",
     headshot: null,
     color: "#ff6467",
     bio: [
@@ -44,7 +42,7 @@ export const TEAM: TeamMember[] = [
       portfolio: "https://calebstandfield.dev",
     },
   },
-  { name: "Kevin", role: "Developer", headshot: null, color: "#0a84ff", bio: stubBio("Kevin"), email: "#", links: STUB_LINKS },
-  { name: "Troy", role: "Developer", headshot: null, color: "#30d158", bio: stubBio("Troy"), email: "#", links: STUB_LINKS },
-  { name: "David", role: "Developer", headshot: null, color: "#ff9f0a", bio: stubBio("David"), email: "#", links: STUB_LINKS },
+  { name: "Kevin", headshot: null, color: "#0a84ff", bio: stubBio("Kevin"), email: "#", links: STUB_LINKS },
+  { name: "Troy", headshot: null, color: "#30d158", bio: stubBio("Troy"), email: "#", links: STUB_LINKS },
+  { name: "David", headshot: null, color: "#ff9f0a", bio: stubBio("David"), email: "#", links: STUB_LINKS },
 ];
