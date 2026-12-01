@@ -29,7 +29,7 @@ function stubBio(first: string): string[] {
 export const TEAM: TeamMember[] = [
   {
     name: "Caleb Standfield",
-    headshot: null,
+    headshot: "caleb-headshot.jpeg",
     color: "#ff6467",
     bio: [
       "I'm a full stack engineer with a backend and systems lean, graduating in December 2026 from the University of Utah with a B.S. in Computer Science on the AI track, a Japanese minor, and a Data Science Certificate.",
