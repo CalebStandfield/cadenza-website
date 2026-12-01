@@ -43,6 +43,20 @@ export const TEAM: TeamMember[] = [
     },
   },
   { name: "Kevin", headshot: null, color: "#0a84ff", bio: stubBio("Kevin"), email: "#", links: STUB_LINKS },
-  { name: "Troy", headshot: null, color: "#30d158", bio: stubBio("Troy"), email: "#", links: STUB_LINKS },
+  { 
+    name: "Troy", 
+    headshot: "troy-headshot.jpeg", 
+    color: "#30d158", 
+    bio: [
+      "Hi, I'm a Computer Science BS student graduating December 2026. I enjoy designing backend systems and experimenting with tradeoffs at every decision.",
+      "I hope you enjoy your time with Cadenza.",
+    ],
+    email: "troylu8@gmail.com", 
+    links: {
+      linkedin: "https://www.linkedin.com/in/troy-lu/",
+      github: "https://github.com/troylu8",
+      portfolio: "https://troylu.com",
+    },
+  },
   { name: "David", headshot: null, color: "#ff9f0a", bio: stubBio("David"), email: "#", links: STUB_LINKS },
 ];
