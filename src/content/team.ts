@@ -42,7 +42,20 @@ export const TEAM: TeamMember[] = [
             portfolio: "https://calebstandfield.dev",
         },
     },
-    { name: "Kevin", headshot: null, color: "#0a84ff", bio: stubBio("Kevin"), email: "#", links: STUB_LINKS },
+    {
+        name: "Kevin Cuellar",
+        headshot: "kevin-headshot.jpg",
+        color: "#0a84ff",
+        bio: [
+            "I'm a full stack engineer graduating with a B.S. in Computer Science and a minor in Mathematics. I'm most drawn to computer networking and cryptography, especially the theory underneath them: how data moves between machines, how to keep it private and trustworthy along the way, and the math that proves they work.",
+            "I have professional experience building backend systems, and I'm currently working at Motorola Solutions as the primary developer building a customer-facing iPhone app."
+        ],
+        email: "kevcuellar2003@gmail.com",
+        links: {
+            linkedin: "www.linkedin.com/in/kevin-cuellar",
+            github: "https://github.com/Berglets",
+        },
+    },
     {
         name: "Troy",
         headshot: "troy-headshot.jpeg",
