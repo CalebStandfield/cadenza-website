@@ -48,7 +48,7 @@ export const TEAM: TeamMember[] = [
         headshot: "troy-headshot.jpeg",
         color: "#30d158",
         bio: [
-            "Hi, I'm a Computer Science BS student graduating December 2026. I enjoy designing backend systems and experimenting with tradeoffs at every decision.",
+            "Hi, I'm a Computer Science BS student graduating December 2026. I enjoy designing backend systems and experimenting with tradeoffs at every decision. Last summer I interned at a SaaS company called Whova, where I shipped full stack user-facing features for their events platform from responsive UI frontends to performant backend business logic.",
             "I hope you enjoy your time with Cadenza.",
         ],
         email: "troylu8@gmail.com",
