@@ -1,7 +1,8 @@
 const SAFE_PROTOCOLS = new Set(["http:", "https:", "mailto:"]);
 
-/** `href` when it is an in-page anchor or an http(s) or mailto url, else "#". Blocks javascript:, data:, and the rest. */
-export function safeHref(href: string): string {
+/** `href` when it is an in-page anchor or an http(s) or mailto url, else "#". Missing/blank input and blocked schemes (javascript:, data:, and the rest) all give "#". */
+export function safeHref(href: string | null | undefined): string {
+  if (!href) return "#";
   if (href.startsWith("#")) return href;
   try {
     return SAFE_PROTOCOLS.has(new URL(href).protocol) ? href : "#";

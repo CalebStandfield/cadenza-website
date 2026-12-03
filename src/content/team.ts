@@ -1,7 +1,7 @@
 export type TeamLinks = {
-    linkedin: string;
-    github: string;
-    portfolio: string;
+    linkedin?: string;
+    github?: string;
+    portfolio?: string;
 };
 
 export type TeamMember = {
@@ -52,7 +52,7 @@ export const TEAM: TeamMember[] = [
         ],
         email: "kevcuellar2003@gmail.com",
         links: {
-            linkedin: "www.linkedin.com/in/kevin-cuellar",
+            linkedin: "https://www.linkedin.com/in/kevin-cuellar",
             github: "https://github.com/Berglets",
         },
     },

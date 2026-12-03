@@ -48,6 +48,7 @@ export function TeamMember({ member, flip }: { member: Member; flip: boolean }) 
           </a>
           {LINKS.map((link) => {
             const href = safeHref(member.links[link.key]);
+            if (href === "#") return null;
             const external = isExternal(href);
             return (
               <a
