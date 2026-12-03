@@ -16,8 +16,7 @@ export function Download({ section }: { section: SectionDef }) {
       <div className="downloads">
         {DOWNLOADS.map((download) => {
           const href = safeHref(download.href);
-          const external = isExternal(href);
-          const live = external || href.startsWith("/");
+          const live = isExternal(href);
           return (
             <div key={download.platform} className="glass download">
               <div className="download-head">
@@ -36,11 +35,7 @@ export function Download({ section }: { section: SectionDef }) {
                 ))}
               </ol>
               {live ? (
-                <a
-                  className="button brand"
-                  href={href}
-                  {...(external ? { target: "_blank", rel: "noopener noreferrer" } : { download: true })}
-                >
+                <a className="button brand" href={href} target="_blank" rel="noopener noreferrer">
                   <Icon name="download" size={18} /> {download.action}
                 </a>
               ) : (
