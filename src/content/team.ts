@@ -16,15 +16,6 @@ export type TeamMember = {
     links: TeamLinks;
 };
 
-const STUB_LINKS: TeamLinks = { linkedin: "#", github: "#", portfolio: "#" };
-
-/** Placeholder bio for members who have not sent theirs yet. */
-function stubBio(first: string): string[] {
-    return [
-        `${first} is a Computer Science student at the University of Utah and a developer on Cadenza, our capstone project. Bio coming soon: degree and graduation date, what ${first} worked on in Cadenza, other research or project affiliations, and interests outside of school.`,
-    ];
-}
-
 /** In display order. */
 export const TEAM: TeamMember[] = [
     {
