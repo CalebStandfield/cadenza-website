@@ -25,7 +25,7 @@ export const DOWNLOADS: Download[] = [
     platform: "Android",
     channel: "APK",
     icon: "android",
-    href: "#",
+    href: "/cadenza-beta.apk",
     action: "Download APK",
     note: "Android 10 or later",
     steps: ["Download the apk on your phone.", "Allow installs from your browser when asked.", "Open the file and tap Install."],

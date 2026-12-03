@@ -4,6 +4,7 @@ const SAFE_PROTOCOLS = new Set(["http:", "https:", "mailto:"]);
 export function safeHref(href: string | null | undefined): string {
   if (!href) return "#";
   if (href.startsWith("#")) return href;
+  if (href.startsWith("/") && !href.startsWith("//")) return href;
   try {
     return SAFE_PROTOCOLS.has(new URL(href).protocol) ? href : "#";
   } catch {
