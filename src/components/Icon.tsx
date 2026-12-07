@@ -69,6 +69,8 @@ const STROKED: Record<string, ReactNode> = {
     <path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M6 18l2.5-2.5M15.5 8.5 18 6" />
   ),
   download: <path d="M12 3v12m0 0-5-5m5 5 5-5M4 21h16" />,
+  "chevron-left": <path d="m15 5-7 7 7 7" />,
+  "chevron-right": <path d="m9 5 7 7-7 7" />,
 };
 
 export type IconName = keyof typeof FILLED | keyof typeof STROKED | "cadenza";

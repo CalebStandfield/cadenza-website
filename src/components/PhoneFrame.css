@@ -295,110 +295,52 @@
 
 /* ---- display ------------------------------------------------------------ */
 
+/* black behind the screenshot, so its own rounded corners blend into the glass border */
 .phone-screen {
   position: relative;
   height: 100%;
   border-radius: 40px;
   overflow: hidden;
-  background: var(--background);
-  color: var(--foreground);
-  display: flex;
-  flex-direction: column;
-  font-size: 12px;
-  line-height: 1.35;
+  background: #000;
 }
 
-.phone-status {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  padding: 12px 22px 4px 26px;
-  font-weight: 600;
-  font-size: 12px;
+.phone-shot {
+  position: absolute;
+  inset: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
 }
 
-/* pure black pill with the front camera lens on its right */
-.phone-island {
-  width: 82px;
-  height: 24px;
-  border-radius: 999px;
-  background:
-    radial-gradient(
-      circle at calc(100% - 12px) 50%,
-      #2b3350 0 1px,
-      #141a2c 2px,
-      #07080d 4px,
-      rgb(0 0 0 / 0) 5px
-    ),
-    #000;
-  box-shadow: 0 0 0 0.5px rgb(255 255 255 / 0.04);
-}
-
-.phone-status-icons {
-  display: flex;
-  gap: 5px;
-  align-items: center;
-}
-
-.phone-signal {
-  width: 15px;
-  height: 9px;
-  background: linear-gradient(to right, currentColor 0 20%, transparent 20% 27%, currentColor 27% 47%, transparent 47% 54%, currentColor 54% 74%, transparent 74% 80%, currentColor 80%);
-  clip-path: polygon(0 100%, 100% 0, 100% 100%);
-}
-
-.phone-battery {
-  width: 22px;
-  height: 10px;
-  border-radius: 3px;
-  border: 1.5px solid currentColor;
-  box-shadow: inset 0 0 0 1.5px var(--background);
-  background: currentColor;
-  opacity: 0.9;
-}
-
-.phone-content {
-  flex: 1;
-  min-height: 0;
-  overflow: hidden;
-  animation: phone-in 0.45s ease both;
+/* the new screen comes in out of a blur over the old one */
+.phone-shot.entering {
+  animation: phone-in 0.6s cubic-bezier(0.2, 0.7, 0.2, 1) both;
 }
 
 @keyframes phone-in {
   from {
     opacity: 0;
-    transform: translateY(8px);
+    filter: blur(14px) brightness(1.15);
+    transform: scale(1.04);
   }
 }
 
-.phone-tabs {
-  display: flex;
-  justify-content: space-around;
-  margin: 0 10px 14px;
-  padding: 6px 4px;
-  border-radius: 999px;
-  background: color-mix(in srgb, var(--card) 85%, transparent);
-  border: 1px solid var(--border);
-}
-
-.phone-tab {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 1px;
-  font-size: 8.5px;
-  font-weight: 500;
-  color: var(--muted-foreground);
-}
-
-.phone-tab.active {
-  color: var(--brand);
+@keyframes phone-fade {
+  from {
+    opacity: 0;
+    filter: blur(14px);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .phone-content,
   .phone-float {
     animation: none;
+  }
+
+  /* still a fade, without the zoom */
+  .phone-shot.entering {
+    animation-name: phone-fade;
   }
 }
 

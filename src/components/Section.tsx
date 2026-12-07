@@ -1,4 +1,5 @@
 import type { ReactNode } from "react";
+import type { ScreenKey } from "../content/screens";
 import type { SectionDef } from "../content/sections";
 import { PhoneFrame } from "./PhoneFrame";
 
@@ -6,11 +7,20 @@ import { PhoneFrame } from "./PhoneFrame";
  * One page section. On narrow screens the sticky phone is hidden, so each
  * section shows its own phone above its text.
  */
-export function Section({ section, children }: { section: SectionDef; children: ReactNode }) {
+export function Section({
+  section,
+  screen = section.screen,
+  children,
+}: {
+  section: SectionDef;
+  /** Overrides the section's screen, for sections that change it themselves. */
+  screen?: ScreenKey;
+  children: ReactNode;
+}) {
   return (
     <section id={section.id} className="section">
       <div className="section-phone">
-        <PhoneFrame screen={section.screen} />
+        <PhoneFrame screen={screen} />
       </div>
       {children}
     </section>

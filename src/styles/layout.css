@@ -374,62 +374,123 @@
   }
 }
 
-.steps {
-  list-style: none;
-  padding: 0;
-  margin: 2.5rem 0 0;
+/* ---- tutorial tour ------------------------------------------------------ */
+
+.tour {
+  max-width: 34rem;
+  margin-top: 2.5rem;
 }
 
-.step {
-  display: grid;
-  grid-template-columns: 40px minmax(0, 1fr);
-  gap: 1rem;
-  padding: 2rem 0;
-  min-height: 40vh;
+.tour-count {
+  display: flex;
+  align-items: baseline;
+  gap: 0.5rem;
+  margin: 0;
+  font-variant-numeric: tabular-nums;
 }
 
-.step + .step {
-  border-top: 1px dashed var(--border);
+.tour-current {
+  font-size: clamp(3.5rem, 7vw, 5rem);
+  font-weight: 800;
+  line-height: 1;
+  letter-spacing: -0.04em;
+  color: var(--brand);
 }
 
-/* tall enough that the last step reaches the middle of the screen and takes the phone */
-.step:last-child {
-  min-height: 70vh;
+.tour-total {
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--muted-foreground);
 }
 
-.step h3 {
-  margin: 0.35rem 0 0.5rem;
+/* fixed height so the bar and buttons do not jump between steps */
+.tour-slide {
+  min-height: 7rem;
+  margin-top: 1.25rem;
+  animation: tour-in 0.4s ease both;
 }
 
-.step-number {
+.tour-slide h3 {
+  margin: 0 0 0.5rem;
+  font-size: 1.5rem;
+}
+
+.tour-slide p {
+  margin: 0;
+}
+
+@keyframes tour-in {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+}
+
+.tour-progress {
+  display: flex;
+  gap: 4px;
+  margin-top: 1rem;
+}
+
+/* each segment is a tall hit area around a thin track */
+.tour-segment {
+  flex: 1;
+  padding: 10px 0;
+  border: 0;
+  background: none;
+  cursor: pointer;
+}
+
+.tour-fill {
+  display: block;
+  height: 3px;
+  border-radius: 3px;
+  background: linear-gradient(var(--foreground), var(--foreground)) 0 / 0% 100% no-repeat var(--accent);
+}
+
+.tour-segment:hover .tour-fill {
+  background-color: var(--ring);
+}
+
+.tour-segment[data-state="done"] .tour-fill {
+  background-size: 100% 100%;
+}
+
+.tour-segment[data-state="now"] .tour-fill {
+  background-size: calc(var(--progress, 0) * 100%) 100%;
+}
+
+.tour-controls {
+  display: flex;
+  gap: 0.5rem;
+  margin-top: 0.75rem;
+}
+
+.tour-button {
   display: grid;
   place-items: center;
-  width: 40px;
-  height: 40px;
+  width: 2.5rem;
+  height: 2.5rem;
   border-radius: 999px;
-  background: var(--brand);
-  color: var(--brand-foreground);
-  font-weight: 800;
+  border: 1px solid var(--border);
+  background: var(--card);
+  color: var(--foreground);
+  cursor: pointer;
 }
 
-.step-phone {
-  display: none;
+.tour-button:hover {
+  border-color: var(--ring);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tour-slide {
+    animation: none;
+  }
 }
 
 @media (max-width: 900px) {
-  .step,
-  .step:last-child {
-    min-height: 0;
-  }
-
-  .step-phone {
-    display: flex;
-    justify-content: center;
-    margin-top: 1.5rem;
-  }
-
-  /* the steps show their own phones, so the section one is redundant */
-  #tutorial > .section-phone {
-    display: none;
+  /* a smaller phone so it and the step text fit on one screen */
+  #tutorial > .section-phone .phone-stage {
+    zoom: 0.75;
   }
 }

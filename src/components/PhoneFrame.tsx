@@ -1,15 +1,6 @@
-import type { CSSProperties } from "react";
-import { SCREENS, type ScreenKey, type TabName } from "../screens";
-import { Icon, type IconName } from "./Icon";
+import { useState, type CSSProperties } from "react";
+import { SCREENS, type ScreenKey } from "../content/screens";
 import "./PhoneFrame.css";
-
-const TABS: { name: TabName; label: string; icon: IconName }[] = [
-  { name: "social", label: "Social", icon: "people" },
-  { name: "analytics", label: "Analytics", icon: "chart" },
-  { name: "cadenza", label: "Cadenza", icon: "cadenza" },
-  { name: "library", label: "Library", icon: "stack" },
-  { name: "search", label: "Search", icon: "search" },
-];
 
 /** Layers behind the face, each a little deeper, that together read as the metal side wall. */
 const EDGE_LAYERS = 14;
@@ -27,15 +18,27 @@ function edgeShade(i: number) {
 const BUTTONS = ["action", "volume-up", "volume-down", "power"] as const;
 
 /**
- * An iPhone shaped frame showing one screen, fading in when it changes. Sits
- * in 3D: turned by the --rx, --ry, --rz variables it inherits (see
- * usePhonePose), with a titanium side wall, buttons, glass and a floor shadow.
+ * An iPhone shaped frame showing one app screenshot, fading in when it
+ * changes. Sits in 3D: turned by the --rx, --ry, --rz variables it inherits
+ * (see usePhonePose), with a titanium side wall, buttons, glass and a floor
+ * shadow. Decorative unless `labelled`, then the screenshot keeps its alt text.
  */
-export function PhoneFrame({ screen }: { screen: ScreenKey }) {
-  const def = SCREENS[screen];
+export function PhoneFrame({
+  screen,
+  labelled = false,
+  eager = false,
+}: {
+  screen: ScreenKey;
+  labelled?: boolean;
+  eager?: boolean;
+}) {
+  // the last screen stays under the new one until the new one has faded in
+  const [layers, setLayers] = useState<ScreenKey[]>([screen]);
+  const top = layers[layers.length - 1];
+  if (top !== screen) setLayers([top, screen]);
 
   return (
-    <div className="phone-stage" aria-hidden="true">
+    <div className="phone-stage" aria-hidden={labelled ? undefined : true}>
       <div className="phone-float">
         <div className="phone-3d">
           {Array.from({ length: EDGE_LAYERS }, (_, i) => (
@@ -50,27 +53,19 @@ export function PhoneFrame({ screen }: { screen: ScreenKey }) {
           ))}
           <div className="phone">
             <div className="phone-screen">
-              <div className="phone-status">
-                <span>9:41</span>
-                <span className="phone-island" />
-                <span className="phone-status-icons">
-                  <span className="phone-signal" />
-                  <span className="phone-battery" />
-                </span>
-              </div>
-              <div className="phone-content" key={screen}>
-                {def.render()}
-              </div>
-              {def.tab ? (
-                <div className="phone-tabs">
-                  {TABS.map((tab) => (
-                    <span key={tab.name} className={tab.name === def.tab ? "phone-tab active" : "phone-tab"}>
-                      <Icon name={tab.icon} size={18} />
-                      {tab.label}
-                    </span>
-                  ))}
-                </div>
-              ) : null}
+              {layers.map((key, i) => (
+                <img
+                  key={key}
+                  className={i === layers.length - 1 && layers.length > 1 ? "phone-shot entering" : "phone-shot"}
+                  src={SCREENS[key].src}
+                  alt={labelled && key === screen ? SCREENS[key].alt : ""}
+                  width={804}
+                  height={1748}
+                  loading={eager ? "eager" : "lazy"}
+                  decoding="async"
+                  onAnimationEnd={() => setLayers([screen])}
+                />
+              ))}
             </div>
             <span className="phone-glare" />
           </div>

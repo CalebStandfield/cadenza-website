@@ -1,4 +1,4 @@
-import type { ScreenKey } from "../screens";
+import type { ScreenKey } from "./screens";
 
 export type PhoneAnchor = {
   id: string;
@@ -29,7 +29,7 @@ export const SECTIONS: readonly SectionDef[] = [
   {
     id: "tutorial",
     label: "Tutorial",
-    screen: "connect",
+    screen: "library",
     pose: { rx: 5, ry: -24, rz: 1 },
   },
 ];
