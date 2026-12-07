@@ -11,13 +11,13 @@ export const SCREENS = {
   metadata: { src: "/screens/metadata.webp", alt: "Suggested tags and metadata tags for UNETHICAL" },
   query: { src: "/screens/query.webp", alt: "Query builder with aggressive and Angry, 62 results" },
   "saved-query": { src: "/screens/saved-query.webp", alt: "Saved query Angry gym with 62 songs" },
-  advanced: { src: "/screens/advanced.webp", alt: "Advanced filters, artist is Faouzia and tag name is Love-n-War, 1 result" },
   search: { src: "/screens/search.webp", alt: "Search results for Faouzia with tags under each song" },
   assistant: { src: "/screens/assistant.webp", alt: "AI assistant listing the tags played most this week" },
   live: { src: "/screens/live.webp", alt: "Live session in the player with requests, people and chat" },
   post: { src: "/screens/post.webp", alt: "Social post about UNETHICAL tagged Love-n-War" },
   social: { src: "/screens/social.webp", alt: "Social feed with friends' posts" },
   analytics: { src: "/screens/analytics.webp", alt: "Analytics, UNETHICAL is the number one song this week" },
+  settings: { src: "/screens/settings.webp", alt: "Appearance settings with mode, accent color and glass tint" },
   connect: { src: "/screens/connect.webp", alt: "Apple Music connected, with library sync" },
 } satisfies Record<string, ScreenDef>;
 

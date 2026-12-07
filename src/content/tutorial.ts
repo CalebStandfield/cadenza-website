@@ -44,9 +44,9 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     body: "Open the results to play them, or save the query. Saved queries sit under Library, Queries and play like a playlist.",
   },
   {
-    screen: "advanced",
-    title: "Advanced filters",
-    body: "Advanced mode mixes tags with song details like artist, genre or release date. Artist Faouzia plus Love-n-War finds one song.",
+    screen: "settings",
+    title: "Make it yours",
+    body: "You have full control. Pick light or dark, an accent color and a glass tint, choose who sees your listening, and see or delete your data any time.",
   },
   {
     screen: "search",
@@ -59,9 +59,9 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     body: "Tap the sparkle button and ask in plain words. It can run a query, play music, or tag songs for you.",
   },
   {
-    screen: "live",
-    title: "Go live",
-    body: "Go live from the player. Friends join your session, chat, and request songs while you listen.",
+    screen: "analytics",
+    title: "See your stats",
+    body: "Analytics shows your top songs, tags, artists and albums by day, week, month or year.",
   },
   {
     screen: "post",
@@ -69,8 +69,8 @@ export const TUTORIAL_STEPS: TutorialStep[] = [
     body: "Share a song on Social with a few words and a tag. Friends see it in their feed and can like or reply.",
   },
   {
-    screen: "analytics",
-    title: "See your stats",
-    body: "Analytics shows your top songs, tags, artists and albums by day, week, month or year.",
+    screen: "live",
+    title: "Go live",
+    body: "Go live from the media player, or from the Social screen. Friends join your session, chat, and request songs while you listen.",
   },
 ];
