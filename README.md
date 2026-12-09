@@ -38,7 +38,6 @@ SITE_URL=https://your.domain npm run build
 ## TODO
 
 - Real domain as `SITE_URL` (defaults to a placeholder).
-- Real TestFlight and APK links in `src/content/downloads.ts`.
 - Bios, headshots (`public/headshots/`), and links for Kevin, Troy, and David in `src/content/team.ts`.
 
 ## Security

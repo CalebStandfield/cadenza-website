@@ -18,7 +18,7 @@ export const SITE = {
   sourceUrl: "https://github.com/CalebStandfield/cadenza-website",
   sections: [
     { id: "about", title: "About", summary: "What Cadenza is, the problem it solves, and how it is built." },
-    { id: "download", title: "Download", summary: "iOS TestFlight and Android APK betas (coming soon)." },
+    { id: "download", title: "Download", summary: "iOS beta on TestFlight and Android beta via APK." },
     { id: "team", title: "Team", summary: "The four University of Utah students who built it." },
     { id: "tutorial", title: "Tutorial", summary: "Five steps from install to your first tag query." },
   ],

@@ -10,13 +10,12 @@ export type Download = {
   steps: string[];
 };
 
-/** Mock links until real builds ship. Swap `href` for the TestFlight invite and the apk url. */
 export const DOWNLOADS: Download[] = [
   {
     platform: "iOS",
     channel: "TestFlight beta",
     icon: "apple",
-    href: "#",
+    href: "https://testflight.apple.com/join/spGxhF1X",
     action: "Join on TestFlight",
     note: "iOS 17 or later",
     steps: ["Install TestFlight from the App Store.", "Open the invite link on your iPhone.", "Tap Install, then open Cadenza."],
