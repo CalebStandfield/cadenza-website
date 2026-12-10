@@ -1,112 +1,91 @@
-import { useEffect, useRef, useState } from "react";
 import { Icon } from "../components/Icon";
 import { Section } from "../components/Section";
-import { SCREENS, type ScreenKey } from "../content/screens";
+import type { ChapterVideo } from "../components/useChapterVideo";
 import type { SectionDef } from "../content/sections";
-import { TUTORIAL_INTRO, TUTORIAL_STEPS, TUTORIAL_STEP_MS } from "../content/tutorial";
+import { TUTORIAL_CHAPTERS, TUTORIAL_INTRO, TUTORIAL_VIDEO } from "../content/tutorial";
 
 const pad = (n: number) => String(n).padStart(2, "0");
 
+/** The tutorial screen recording, for whichever phone is showing it. */
+export function TutorialVideo({ attach }: { attach: ChapterVideo["attach"] }) {
+  return (
+    <video
+      ref={attach}
+      className="phone-shot"
+      src={TUTORIAL_VIDEO.src}
+      poster={TUTORIAL_VIDEO.poster}
+      aria-label={TUTORIAL_VIDEO.label}
+      width={720}
+      height={1566}
+      preload="metadata"
+      muted
+      playsInline
+      loop
+    />
+  );
+}
+
 /**
- * Auto rotating tutorial. A frame loop counts time on the current step, fills
- * its progress segment, and moves on after TUTORIAL_STEP_MS, wrapping after
- * the last. Counts only while the section is in view. The pause button
- * stops it until play.
+ * Video tutorial in chapters. The phone plays the recording, the text shows
+ * the chapter it is on, and each bar segment is a chapter: it fills as the
+ * chapter plays and jumps there on click. The video plays in the sticky phone,
+ * or in this section's own phone when `ownPhone` (narrow screens).
  */
 export function Tutorial({
   section,
-  onScreen,
-  active = true,
+  video,
+  ownPhone,
 }: {
   section: SectionDef;
-  onScreen?: (screen: ScreenKey) => void;
-  active?: boolean;
+  video: ChapterVideo;
+  ownPhone: boolean;
 }) {
-  const [index, setIndex] = useState(0);
-  const [playing, setPlaying] = useState(true);
-  const total = TUTORIAL_STEPS.length;
-  const step = TUTORIAL_STEPS[index];
-  const running = playing && active;
-  const go = (next: number) => setIndex((next + total) % total);
-  const fill = useRef<HTMLSpanElement>(null);
-  const elapsed = useRef(0);
-
-  // a new step starts from empty, however it was reached
-  useEffect(() => {
-    elapsed.current = 0;
-    fill.current?.style.setProperty("--progress", "0");
-  }, [index]);
-
-  useEffect(() => {
-    if (!running) return;
-    let frame = 0;
-    let last = performance.now();
-    const tick = (now: number) => {
-      elapsed.current += now - last;
-      last = now;
-      const progress = Math.min(elapsed.current / TUTORIAL_STEP_MS, 1);
-      fill.current?.style.setProperty("--progress", String(progress));
-      if (progress < 1) frame = requestAnimationFrame(tick);
-      else setIndex((i) => (i + 1) % total);
-    };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-  }, [running, index, total]);
-
-  useEffect(() => onScreen?.(step.screen), [step.screen, onScreen]);
-
-  // warm the next screenshot so the phone does not flash empty
-  useEffect(() => {
-    new Image().src = SCREENS[TUTORIAL_STEPS[(index + 1) % total].screen].src;
-  }, [index, total]);
+  const total = TUTORIAL_CHAPTERS.length;
+  const index = video.chapter;
+  const chapter = TUTORIAL_CHAPTERS[index];
 
   return (
-    <Section section={section} screen={step.screen}>
+    <Section section={section} media={ownPhone ? <TutorialVideo attach={video.attach} /> : undefined}>
       <span className="eyebrow">Tutorial</span>
       <h2>How to use it</h2>
       <p className="lead">{TUTORIAL_INTRO}</p>
-      <div
-        className="tour"
-        role="region"
-        aria-roledescription="carousel"
-        aria-label="Tutorial"
-      >
+      <div className="tour" role="region" aria-roledescription="carousel" aria-label="Tutorial">
         <p className="tour-count" aria-hidden="true">
           <span className="tour-current">{pad(index + 1)}</span>
           <span className="tour-total">/ {pad(total)}</span>
         </p>
-        <div className="tour-slide" key={index} aria-live={running ? "off" : "polite"}>
-          <h3>{step.title}</h3>
-          <p className="muted">{step.body}</p>
+        <div className="tour-slide" key={index} aria-live={video.playing ? "off" : "polite"}>
+          <h3>{chapter.title}</h3>
+          <p className="muted">{chapter.body}</p>
         </div>
         <div className="tour-progress">
-          {TUTORIAL_STEPS.map((s, i) => (
+          {TUTORIAL_CHAPTERS.map((c, i) => (
             <button
-              key={s.title}
+              key={c.title}
               type="button"
               className="tour-segment"
-              aria-label={`Step ${i + 1}: ${s.title}`}
+              aria-label={`Chapter ${i + 1}: ${c.title}`}
               aria-current={i === index ? "step" : undefined}
               data-state={i < index ? "done" : i === index ? "now" : "todo"}
-              onClick={() => go(i)}
+              onClick={() => video.seek(i)}
             >
-              <span className="tour-fill" ref={i === index ? fill : undefined} />
+              <span className="tour-fill" ref={i === index ? video.fill : undefined} />
             </button>
           ))}
         </div>
         <div className="tour-controls">
-          <button type="button" className="tour-button" aria-label="Previous step" onClick={() => go(index - 1)}>
+          <button type="button" className="tour-button" aria-label="Previous chapter" onClick={() => video.seek(index - 1)}>
             <Icon name="chevron-left" size={18} />
           </button>
           <button
             type="button"
             className="tour-button"
-            aria-label={playing ? "Pause tutorial" : "Play tutorial"}
-            onClick={() => setPlaying(!playing)}
+            aria-label={video.playing ? "Pause tutorial" : "Play tutorial"}
+            onClick={() => video.setPlaying(!video.playing)}
           >
-            <Icon name={playing ? "pause" : "play"} size={14} />
+            <Icon name={video.playing ? "pause" : "play"} size={14} />
           </button>
-          <button type="button" className="tour-button" aria-label="Next step" onClick={() => go(index + 1)}>
+          <button type="button" className="tour-button" aria-label="Next chapter" onClick={() => video.seek(index + 1)}>
             <Icon name="chevron-right" size={18} />
           </button>
         </div>

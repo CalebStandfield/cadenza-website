@@ -10,17 +10,20 @@ import { PhoneFrame } from "./PhoneFrame";
 export function Section({
   section,
   screen = section.screen,
+  media,
   children,
 }: {
   section: SectionDef;
   /** Overrides the section's screen, for sections that change it themselves. */
   screen?: ScreenKey;
+  /** Shown in the phone instead of the screen, like a video. */
+  media?: ReactNode;
   children: ReactNode;
 }) {
   return (
     <section id={section.id} className="section">
       <div className="section-phone">
-        <PhoneFrame screen={screen} />
+        <PhoneFrame screen={screen}>{media}</PhoneFrame>
       </div>
       {children}
     </section>

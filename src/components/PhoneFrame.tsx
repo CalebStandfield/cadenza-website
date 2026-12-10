@@ -1,4 +1,4 @@
-import { useState, type CSSProperties } from "react";
+import { useState, type CSSProperties, type ReactNode } from "react";
 import { SCREENS, type ScreenKey } from "../content/screens";
 import "./PhoneFrame.css";
 
@@ -22,15 +22,18 @@ const BUTTONS = ["action", "volume-up", "volume-down", "power"] as const;
  * changes. Sits in 3D: turned by the --rx, --ry, --rz variables it inherits
  * (see usePhonePose), with a titanium side wall, buttons, glass and a floor
  * shadow. Decorative unless `labelled`, then the screenshot keeps its alt text.
+ * `children`, when given, replace the screenshot (a video, for one).
  */
 export function PhoneFrame({
   screen,
   labelled = false,
   eager = false,
+  children,
 }: {
   screen: ScreenKey;
   labelled?: boolean;
   eager?: boolean;
+  children?: ReactNode;
 }) {
   // the last screen stays under the new one until the new one has faded in
   const [layers, setLayers] = useState<ScreenKey[]>([screen]);
@@ -53,19 +56,20 @@ export function PhoneFrame({
           ))}
           <div className="phone">
             <div className="phone-screen">
-              {layers.map((key, i) => (
-                <img
-                  key={key}
-                  className={i === layers.length - 1 && layers.length > 1 ? "phone-shot entering" : "phone-shot"}
-                  src={SCREENS[key].src}
-                  alt={labelled && key === screen ? SCREENS[key].alt : ""}
-                  width={804}
-                  height={1748}
-                  loading={eager ? "eager" : "lazy"}
-                  decoding="async"
-                  onAnimationEnd={() => setLayers([screen])}
-                />
-              ))}
+              {children ??
+                layers.map((key, i) => (
+                  <img
+                    key={key}
+                    className={i === layers.length - 1 && layers.length > 1 ? "phone-shot entering" : "phone-shot"}
+                    src={SCREENS[key].src}
+                    alt={labelled && key === screen ? SCREENS[key].alt : ""}
+                    width={804}
+                    height={1748}
+                    loading={eager ? "eager" : "lazy"}
+                    decoding="async"
+                    onAnimationEnd={() => setLayers([screen])}
+                  />
+                ))}
             </div>
             <span className="phone-glare" />
           </div>
