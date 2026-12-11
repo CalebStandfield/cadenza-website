@@ -8,7 +8,10 @@
   --neb-max-c: 0.16;
   --neb-peak: 0.4;
   position: fixed;
-  inset: 0;
+  /* the large viewport, so it still reaches the bottom under a phone's browser bar */
+  inset: 0 0 auto;
+  height: 100vh;
+  height: 100lvh;
   z-index: -1;
   overflow: hidden;
   pointer-events: none;
