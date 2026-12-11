@@ -28,6 +28,10 @@
   --apple-music-end: #fb5c74;
   --nebula-blue: #6466b8;
 
+  /* close to the nav glass over the nebula. Phone browsers paint their bars and overscroll with it.
+     --nebula-edge is set by the nebula to its top glows' colors */
+  --page-edge: color-mix(in srgb, var(--nebula-edge, var(--apple-music-start)) 12%, color-mix(in srgb, #fff 9%, var(--background)));
+
   --radius: 0.625rem;
   --font-sans: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont,
     "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;

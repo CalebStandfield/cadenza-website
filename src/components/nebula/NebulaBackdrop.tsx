@@ -1,4 +1,4 @@
-import { useMemo, useState, type CSSProperties } from "react";
+import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import type { ReservedColor, WeightedColor } from "../../theme";
 import { pickWeighted, seededRandom } from "./random";
 import { useRegionGrid } from "./useRegionGrid";
@@ -17,6 +17,8 @@ const BREATH_S = [18, 40] as const;
 
 type Glow = {
   key: string;
+  row: number;
+  color: string;
   style: CSSProperties;
 };
 
@@ -59,14 +61,17 @@ function makeGlows(
       const loop = between(random, LOOP_S);
       const breath = between(random, BREATH_S);
 
+      const color = reserved && held.has(row * cols + col) ? reserved.color : pickWeighted(colors, random()).color;
       glows.push({
         key: `${col}-${row}`,
+        row,
+        color,
         style: {
           left: `${(col + 0.5) * cellW}vw`,
           top: `${(row + 0.5) * cellH}vh`,
           width: `${size * cellW}vw`,
           height: `${size * cellH}vh`,
-          "--glow-color": reserved && held.has(row * cols + col) ? reserved.color : pickWeighted(colors, random()).color,
+          "--glow-color": color,
           "--loop-s": `${loop}s`,
           "--breath-s": `${breath}s`,
           "--loop-delay": `${-random() * loop}s`,
@@ -84,6 +89,11 @@ function makeGlows(
   return glows;
 }
 
+/** An even mix of `colors`, as one CSS color-mix expression. */
+function averageColor(colors: readonly string[]): string {
+  return colors.reduce((mix, color, i) => `color-mix(in srgb, ${color} ${100 / (i + 1)}%, ${mix})`);
+}
+
 /**
  * A calm nebula behind the whole page, fixed to the viewport. The screen is
  * split into regions, more on bigger screens, and each region holds one large
@@ -96,6 +106,17 @@ export function NebulaBackdrop({ colors, reserved }: { colors: readonly Weighted
   const { cols, rows } = useRegionGrid(CELL_PX);
   const [visitSeed] = useState(() => Math.floor(Math.random() * 2 ** 31));
   const glows = useMemo(() => makeGlows(cols, rows, colors, reserved, visitSeed), [cols, rows, colors, reserved, visitSeed]);
+
+  // Phone browsers paint their bars with the root background, which can not show the glows.
+  // Hand it the top row's colors so the bars match the nebula under the nav.
+  const edge = useMemo(() => averageColor(glows.filter((glow) => glow.row === 0).map((glow) => glow.color)), [glows]);
+  useEffect(() => {
+    const root = document.documentElement.style;
+    root.setProperty("--nebula-edge", edge);
+    return () => {
+      root.removeProperty("--nebula-edge");
+    };
+  }, [edge]);
 
   return (
     <div className="nebula" aria-hidden="true">

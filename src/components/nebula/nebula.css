@@ -14,6 +14,8 @@
   height: 100lvh;
   z-index: -1;
   overflow: hidden;
+  /* the page color. Lives here, not on body, so the root can carry --page-edge */
+  background-color: var(--background);
   pointer-events: none;
 }
 
