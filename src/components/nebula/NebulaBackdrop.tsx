@@ -119,10 +119,12 @@ export function NebulaBackdrop({ colors, reserved }: { colors: readonly Weighted
   }, [edge]);
 
   return (
-    <div className="nebula" aria-hidden="true">
-      {glows.map((glow) => (
-        <span key={glow.key} className="nebula-glow" style={glow.style} />
-      ))}
+    <div className="nebula-track" aria-hidden="true">
+      <div className="nebula viewport-pin">
+        {glows.map((glow) => (
+          <span key={glow.key} className="nebula-glow" style={glow.style} />
+        ))}
+      </div>
     </div>
   );
 }

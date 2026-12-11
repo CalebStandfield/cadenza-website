@@ -1,3 +1,12 @@
+/* spans the whole page and clips the pinned nebula, so it can not stretch the page as it moves down */
+.nebula-track {
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  overflow: clip;
+  pointer-events: none;
+}
+
 /*
  * Colors are clamped per scheme, like the app's nebulaColor: lightness into a
  * band, chroma capped, so a neon color reads as a soft glow.
@@ -12,11 +21,22 @@
   inset: 0 0 auto;
   height: 100vh;
   height: 100lvh;
-  z-index: -1;
   overflow: hidden;
   /* the page color. Lives here, not on body, so the root can carry --page-edge */
   background-color: var(--background);
-  pointer-events: none;
+}
+
+/* pinned instead of fixed where the browser can, see .viewport-pin. Reaches past the screen to fill behind a phone's bars */
+@supports (animation-timeline: scroll()) {
+  .nebula {
+    position: absolute;
+    top: calc(-1 * var(--edge-bleed));
+    height: calc(100lvh + 2 * var(--edge-bleed));
+  }
+
+  .nebula-glow {
+    margin-top: var(--edge-bleed);
+  }
 }
 
 @media (prefers-color-scheme: light) {

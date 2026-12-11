@@ -1,20 +1,31 @@
-/* a flat glass bar across the top. Frost comes from .glass, minus its rim and rounding */
+/*
+ * a flat glass bar across the top. Frost comes from .glass, minus its rim and rounding.
+ * The box reaches --edge-bleed above the page, so a phone's status bar shows glass once scrolled.
+ */
 .nav {
   position: sticky;
-  top: 0;
+  top: calc(-1 * var(--edge-bleed));
+  margin-top: calc(-1 * var(--edge-bleed));
   z-index: 10;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
   padding: 0.7rem max(16px, calc(max(0px, (100% - 2000px) / 2) + clamp(16px, 5vw, 120px)));
-  /* the page runs under the phone's status bar, so the bar reaches up behind it */
-  padding-top: calc(0.7rem + env(safe-area-inset-top, 0px));
+  padding-top: calc(var(--edge-bleed) + 0.7rem + env(safe-area-inset-top, 0px));
   border-radius: 0;
   border: none;
   border-bottom: 1px solid color-mix(in srgb, var(--foreground) 10%, transparent);
   box-shadow: 0 10px 30px -20px rgb(0 0 0 / 0.6);
   --glass-blur: 16px;
+}
+
+/* pinned instead of sticky where the browser can, see .viewport-pin */
+@supports (animation-timeline: scroll()) {
+  .nav {
+    position: relative;
+    top: 0;
+  }
 }
 
 .nav.glass::before,

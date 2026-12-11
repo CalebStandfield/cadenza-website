@@ -8,6 +8,8 @@
 }
 
 html {
+  /* how far the nav and nebula reach past the screen's edges, to fill behind a phone browser's bars */
+  --edge-bleed: 200px;
   background-color: var(--page-edge);
   /* type grows a little on wide screens, 16px up to 19px */
   font-size: clamp(16px, 0.45vw + 9.5px, 19px);
@@ -24,11 +26,33 @@ html {
 }
 
 body {
+  /* the box the nebula's track fills. flow-root keeps the nav's pull up from moving the body with it */
+  position: relative;
+  display: flow-root;
   margin: 0;
   color: var(--foreground);
   font-family: var(--font-sans);
   line-height: 1.6;
   -webkit-font-smoothing: antialiased;
+}
+
+/*
+ * Holds an element still on screen, like position: fixed, by moving it down as far as the page scrolls.
+ * Safari 26 paints its status bar and toolbar flat over any fixed or sticky element at the screen's edge.
+ * A pinned element is neither, so the bars show it through their glass. Breaks past 100000px of scroll.
+ */
+@supports (animation-timeline: scroll()) {
+  .viewport-pin {
+    animation: viewport-pin linear both;
+    animation-timeline: scroll(root);
+    animation-range: 0px 100000px;
+  }
+}
+
+@keyframes viewport-pin {
+  to {
+    translate: 0 100000px;
+  }
 }
 
 h1,
