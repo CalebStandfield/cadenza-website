@@ -11,7 +11,9 @@ html {
   /* type grows a little on wide screens, 16px up to 19px */
   font-size: clamp(16px, 0.45vw + 9.5px, 19px);
   scroll-behavior: smooth;
-  scroll-padding-top: 72px;
+  scroll-padding-top: calc(72px + env(safe-area-inset-top, 0px));
+  /* no bounce past the top or bottom, it shows bare page color above the nav */
+  overscroll-behavior-y: none;
 }
 
 @media (prefers-reduced-motion: reduce) {

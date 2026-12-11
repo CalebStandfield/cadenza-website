@@ -1,20 +1,15 @@
-/*
- * a flat glass bar across the top. Frost comes from .glass, minus its rim and rounding.
- * The box reaches a full screen above the page, so pulling down past the top
- * shows more glass and not a gap.
- */
+/* a flat glass bar across the top. Frost comes from .glass, minus its rim and rounding */
 .nav {
-  --nav-overscroll: 100vh;
   position: sticky;
-  top: calc(-1 * var(--nav-overscroll));
-  margin-top: calc(-1 * var(--nav-overscroll));
+  top: 0;
   z-index: 10;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 1rem;
   padding: 0.7rem max(16px, calc(max(0px, (100% - 2000px) / 2) + clamp(16px, 5vw, 120px)));
-  padding-top: calc(var(--nav-overscroll) + 0.7rem);
+  /* the page runs under the phone's status bar, so the bar reaches up behind it */
+  padding-top: calc(0.7rem + env(safe-area-inset-top, 0px));
   border-radius: 0;
   border: none;
   border-bottom: 1px solid color-mix(in srgb, var(--foreground) 10%, transparent);
